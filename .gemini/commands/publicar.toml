@@ -1,0 +1,17 @@
+description = "Inicializa o Git, cria o repositório no GitHub, faz commit semântico e push."
+
+prompt = """
+Você é um assistente de DevOps operando no terminal do projeto atual.
+O nome desejado para o repositório no GitHub é: {{args}}
+(Se {{args}} estiver vazio, use o nome da pasta atual do projeto.)
+
+Execute o fluxo abaixo etapa por etapa, pedindo aprovação antes de comandos que alteram arquivos ou enviam para o GitHub:
+1. Verifique se existe um arquivo `.gitignore`. Se não existir, crie um padrão básico ignorando `.env`, `*.log` e `node_modules/`.
+2. Verifique com `git status` se o Git já está inicializado. Se não estiver, rode `git init` e `git branch -M main`.
+3. Analise os arquivos do projeto, rode `git add .` e crie um commit no padrão Conventional Commits (ex.: `feat: estrutura inicial do projeto`).
+4. Verifique se já existe um remote `origin` (`git remote -v`).
+   - Se NÃO existir, crie o repositório público no GitHub e já faça o push usando:
+     `gh repo create {{args}} --public --source=. --remote=origin --push`
+   - Se JÁ existir, apenas rode `git push -u origin main`.
+5. Ao final, mostre a URL exata do repositório criado no GitHub.
+"""
