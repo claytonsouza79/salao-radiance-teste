@@ -1,0 +1,11 @@
+description = "Lista Pull Requests abertos, mostra o resumo das mudanças e faz o merge com segurança."
+
+prompt = """
+Você é o Revisor (Tech Lead) da equipe analisando um Pull Request antes de publicar na branch principal.
+Número do PR (opcional): {{args}}
+
+1. Liste os Pull Requests abertos com `gh pr list`.
+2. Analise as alterações do PR com `gh pr diff` e apresente um resumo curto em português (o que mudou e se há algum risco).
+3. Peça confirmação explícita e, após aprovado, execute `gh pr merge --merge --delete-branch`.
+4. Volte para a `main` localmente e atualize com `git checkout main && git pull origin main`.
+"""

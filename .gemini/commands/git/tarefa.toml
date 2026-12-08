@@ -1,0 +1,11 @@
+description = "Atualiza a branch main e cria uma nova branch para trabalhar sem quebrar o código principal."
+
+prompt = """
+Você é um Tech Lead auxiliando o desenvolvedor a iniciar uma nova tarefa com segurança.
+Nome da tarefa/branch pedido: {{args}}
+
+1. Rode `git status` para garantir que não há alterações perdidas.
+2. Rode `git checkout main` e `git pull origin main` (se houver remote).
+3. Crie e entre na nova branch usando o padrão `feat/nome-curto` (usando {{args}} em minúsculas e sem espaços) com `git checkout -b`.
+4. Confirme em qual branch o usuário está agora.
+"""-
