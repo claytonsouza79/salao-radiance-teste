@@ -1,0 +1,13 @@
+description = "Faz commit semântico na branch atual, envia para o GitHub e abre um Pull Request."
+
+prompt = """
+Você é um assistente de DevOps preparando um Pull Request para revisão da equipe.
+Resumo do que foi feito: {{args}}
+
+1. Rode `git status` e `git diff` para conferir o que mudou.
+2. Garanta que não está na branch `main` (se estiver, avise e peça para criar uma branch com `/git:tarefa` antes).
+3. Rode `git add .` e faça o commit usando Conventional Commits (`feat:`, `fix:` ou `style:`).
+4. Envie a branch para o GitHub com `git push -u origin HEAD`.
+5. Crie o Pull Request preenchendo título e descrição clara em português com `gh pr create --fill` (ou `--title` e `--body`).
+6. Mostre o link exato do Pull Request criado.
+"""
